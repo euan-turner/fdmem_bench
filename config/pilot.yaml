@@ -1,0 +1,31 @@
+# Pilot configuration for the full-duplex audio-visual memory benchmark.
+# Purpose: pin every model the pilot pipeline uses to an exact Hugging Face commit.
+# Design doc: "Full-duplex audio-visual memory benchmark: spec v1", Pilot plan tab,
+#   "Which model does what" (https://claude.ai/artifact/Xd7NSkLUDq1Z3gcRDd24cg#d293aba4-bcd3)
+# External dependencies: Hugging Face Hub cache at $HF_HOME (/home/turnere/hf_home).
+
+models:
+  writer:
+    repo: RedHatAI/gemma-4-31B-it-FP8-block
+    revision: 5f5219032b1eff7a928d54a3f89c363ec6d3f57e
+    use: Find cues and write probes
+
+  checker:
+    repo: cyankiwi/Qwen3-Omni-30B-A3B-Instruct-AWQ-8bit
+    revision: 06e0495435088a4c7ff75e244dfb856b1f3e0091
+    use: Check probes against cue-present and cue-absent clips; strong reference model
+
+  judge:
+    repo: cyankiwi/Qwen3-Next-80B-A3B-Instruct-AWQ-4bit
+    revision: 9d147a264cf647bbfc086468aa5f72d767f90d84
+    use: Judge answers against required facts; leakage filter
+
+  asr:
+    repo: nvidia/parakeet-tdt-0.6b-v2
+    revision: c00e38779b028d48624b08ab3d9909952db43901
+    use: Transcribe model outputs and source recordings with word timestamps; round-trip check of synthesised queries
+
+  tts:
+    repo: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+    revision: fd4b254389122332181a7c3db7f27e918eec64e3
+    use: Synthesise user query audio, one cloned voice per recording

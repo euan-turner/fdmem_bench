@@ -1,0 +1,1039 @@
+# Pinned environment for the fdmem pilot pipeline (.venv): vLLM serving for the writer,
+# checker and judge, NeMo for Parakeet ASR, Silero VAD.
+# Design doc: spec v1, Pilot plan tab, "Which model does what". Models pinned in config/pilot.yaml.
+# Top-level requirements: vllm[audio]==0.35.0, nemo_toolkit[asr]==3.0.0, silero-vad==6.3.
+# Regenerate: uv pip compile <those three> -o pilot/requirements.txt --no-header
+# Install:    uv pip sync --python .venv/bin/python pilot/requirements.txt
+absl-py==2.5.1
+    # via tensorboard
+agent-detector==2.0.0
+    # via fastapi-cloud-cli
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via
+    #   fsspec
+    #   vllm
+aiosignal==1.4.0
+    # via aiohttp
+aistore==2.2.0
+    # via nemo-toolkit
+annotated-doc==0.0.7
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.8.0
+    # via pydantic
+anthropic==2.22.0
+    # via vllm
+antlr4-python3-runtime==4.9.3
+    # via
+    #   hydra-core
+    #   omegaconf
+anyio==4.16.0
+    # via
+    #   anthropic
+    #   cwevals
+    #   httpx
+    #   httpx2
+    #   mcp
+    #   openai
+    #   sse-starlette
+    #   starlette
+    #   watchfiles
+apache-tvm-ffi==0.1.11
+    # via
+    #   flashinfer-python
+    #   nvidia-cudnn-frontend
+    #   quack-kernels
+    #   tilelang
+    #   tokenspeed-mla
+    #   vllm
+    #   xgrammar
+astor==0.8.1
+    # via depyf
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   jsonschema
+    #   referencing
+audioread==3.1.0
+    # via lhotse
+av==19.1.0
+    # via vllm
+blake3==1.0.12
+    # via vllm
+braceexpand==0.1.7
+    # via
+    #   aistore
+    #   nemo-toolkit
+    #   webdataset
+cachetools==8.0.5
+    # via vllm
+cbor2==6.3.0
+    # via vllm
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+    #   sentry-sdk
+    #   vllm
+cffi==2.1.1
+    # via
+    #   cryptography
+    #   soundfile
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via
+    #   flashinfer-python
+    #   huggingface-hub
+    #   lhotse
+    #   rich-toolkit
+    #   uvicorn
+    #   wandb
+cloudpickle==3.1.3
+    # via
+    #   aistore
+    #   joblib
+    #   tilelang
+    #   vllm
+colorama==0.4.6
+    # via sacrebleu
+compressed-tensors==0.20.1
+    # via vllm
+cryptography==51.0.1
+    # via pyjwt
+cuda-bindings==13.5.1
+    # via
+    #   cuda-python
+    #   humming-kernels
+    #   nemo-toolkit
+    #   nvidia-cutlass-dsl-libs-base
+    #   nvidia-cutlass-dsl-libs-core
+    #   nvidia-cutlass-dsl-libs-cu12
+    #   nvidia-cutlass-dsl-libs-cu13
+    #   torch
+cuda-core==1.3.1
+    # via
+    #   cuda-python
+    #   nccl-extensions
+    #   nccl4py
+cuda-pathfinder==1.10.0
+    # via
+    #   cuda-bindings
+    #   cuda-core
+    #   cuda-python
+    #   nccl-extensions
+    #   nccl4py
+cuda-python==13.5.1
+    # via flashinfer-python
+cuda-tile==1.8.1
+    # via flashinfer-python
+cuda-toolkit==13.0.3.0
+    # via
+    #   humming-kernels
+    #   torch
+cwevals==0.0.1b3
+    # via wandb
+cytoolz==1.2.0
+    # via lhotse
+datasets==5.2.0
+    # via nemo-toolkit
+decorator==5.3.2
+    # via librosa
+depyf==0.20.0
+    # via vllm
+detect-installer==0.2.1
+    # via fastapi-cloud-cli
+dill==0.4.1
+    # via
+    #   datasets
+    #   depyf
+    #   multiprocess
+distro==1.9.0
+    # via cwevals
+dnspython==2.9.2
+    # via email-validator
+docstring-parser==0.18.0
+    # via anthropic
+einops==0.8.2
+    # via
+    #   flashinfer-python
+    #   nemo-toolkit
+    #   quack-kernels
+    #   vllm
+email-validator==2.4.0
+    # via
+    #   fastapi
+    #   pydantic
+fastapi==0.136.3
+    # via
+    #   model-hosting-container-standards
+    #   vllm
+fastapi-cli==0.0.34
+    # via fastapi
+fastapi-cloud-cli==0.29.3
+    # via fastapi-cli
+fastar==0.12.0
+    # via
+    #   fastapi
+    #   fastapi-cloud-cli
+fastsafetensors==0.5.0
+    # via vllm
+filelock==4.6.1
+    # via
+    #   datasets
+    #   flashinfer-python
+    #   huggingface-hub
+    #   torch
+    #   vllm
+flashinfer-python==0.7.6.post1
+    # via vllm
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2025.12.0
+    # via
+    #   datasets
+    #   huggingface-hub
+    #   lightning
+    #   nemo-toolkit
+    #   pytorch-lightning
+    #   torch
+googleapis-common-protos==1.76.0
+    # via
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+grpcio==1.86.1
+    # via
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   tensorboard
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+hf-xet==1.8.2
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.18.1
+    # via httpx2
+httptools==0.9.0
+    # via uvicorn
+httpx==0.29.0
+    # via
+    #   cwevals
+    #   fastapi
+    #   fastapi-cloud-cli
+    #   model-hosting-container-standards
+httpx2==2.18.1
+    # via
+    #   anthropic
+    #   huggingface-hub
+    #   mcp
+    #   openai
+huggingface-hub==2.8.0
+    # via
+    #   datasets
+    #   kernels
+    #   nemo-toolkit
+    #   tokenizers
+    #   transformers
+    #   vllm
+humanize==4.17.0
+    # via aistore
+humming-kernels==0.1.20
+    # via vllm
+hydra-core==1.3.2
+    # via nemo-toolkit
+idna==3.22
+    # via
+    #   anyio
+    #   email-validator
+    #   httpx
+    #   httpx2
+    #   requests
+    #   yarl
+ijson==3.6.0
+    # via vllm
+indic-numtowords==1.1.0
+    # via whisper-normalizer
+instanttensor==0.2.3
+    # via vllm
+intervaltree==3.2.1
+    # via lhotse
+jinja2==3.1.6
+    # via
+    #   fastapi
+    #   humming-kernels
+    #   torch
+jiter==0.20.1
+    # via
+    #   anthropic
+    #   openai
+jmespath==1.1.0
+    # via model-hosting-container-standards
+joblib==1.6.0
+    # via
+    #   librosa
+    #   scikit-learn
+jsonschema==4.26.0
+    # via
+    #   mcp
+    #   mistral-common
+    #   vllm
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+kaldialign==0.12.0
+    # via nemo-toolkit
+kernels==0.19.3
+    # via transformers
+lark==1.2.2
+    # via vllm
+lazy-loader==0.6
+    # via librosa
+lhotse==2.0.1
+    # via nemo-toolkit
+librosa==1.0.1
+    # via nemo-toolkit
+lightning==2.4.0
+    # via
+    #   nemo-toolkit
+    #   nv-one-logger-pytorch-lightning-integration
+lightning-utilities==0.15.3
+    # via
+    #   lightning
+    #   pytorch-lightning
+    #   torchmetrics
+llguidance==1.7.6
+    # via vllm
+llvmlite==0.47.0
+    # via numba
+loguru==0.8.0
+    # via compressed-tensors
+lxml==6.2.1
+    # via sacrebleu
+markdown==3.11.4
+    # via tensorboard
+markdown-it-py==4.4.0
+    # via rich
+markupsafe==3.0.4
+    # via
+    #   jinja2
+    #   werkzeug
+mcp==2.3.0
+    # via vllm
+mcp-types==2.3.0
+    # via mcp
+mdurl==0.1.2
+    # via markdown-it-py
+mistral-common==1.13.1
+    # via vllm
+ml-dtypes==0.7.0
+    # via
+    #   onnx
+    #   tilelang
+model-hosting-container-standards==0.1.17
+    # via vllm
+more-itertools==11.2.1
+    # via whisper-normalizer
+mpmath==1.3.0
+    # via sympy
+msgpack==1.2.4
+    # via librosa
+msgspec==0.23.0
+    # via
+    #   aistore
+    #   vllm
+multidict==7.3.0
+    # via
+    #   aiohttp
+    #   vllm
+    #   yarl
+multiprocess==0.70.19
+    # via datasets
+narwhals==2.31.0
+    # via scikit-learn
+nccl-extensions==0.3.0
+    # via flashinfer-python
+nccl4py==0.7.0
+    # via
+    #   flashinfer-python
+    #   nccl-extensions
+nemo-toolkit==3.0.0
+    # via -r /tmp/claude-1006/s/074729189235/scratchpad/main.in
+networkx==3.7
+    # via torch
+ninja==1.13.2
+    # via
+    #   flashinfer-python
+    #   vllm
+numba==0.65.0
+    # via
+    #   librosa
+    #   vllm
+numpy==2.3.5
+    # via
+    #   cuda-core
+    #   datasets
+    #   flashinfer-python
+    #   humming-kernels
+    #   lhotse
+    #   librosa
+    #   mistral-common
+    #   ml-dtypes
+    #   nccl-extensions
+    #   nccl4py
+    #   nemo-toolkit
+    #   numba
+    #   onnx
+    #   opencv-python-headless
+    #   pandas
+    #   sacrebleu
+    #   scikit-learn
+    #   scipy
+    #   soundfile
+    #   soxr
+    #   tensorboard
+    #   tilelang
+    #   torchmetrics
+    #   torchvision
+    #   transformers
+    #   vllm
+    #   webdataset
+    #   xgrammar
+nv-one-logger-core==2.3.1
+    # via
+    #   nemo-toolkit
+    #   nv-one-logger-pytorch-lightning-integration
+    #   nv-one-logger-training-telemetry
+nv-one-logger-pytorch-lightning-integration==2.3.1
+    # via nemo-toolkit
+nv-one-logger-training-telemetry==2.3.1
+    # via
+    #   nemo-toolkit
+    #   nv-one-logger-pytorch-lightning-integration
+nvidia-cublas==13.1.1.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+nvidia-cuda-cccl==13.0.85
+    # via cuda-toolkit
+nvidia-cuda-crt==13.0.88
+    # via
+    #   cuda-toolkit
+    #   nvidia-cuda-nvcc
+nvidia-cuda-cupti==13.0.85
+    # via cuda-toolkit
+nvidia-cuda-nvcc==13.0.88
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.0.88
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.0.96
+    # via
+    #   cuda-toolkit
+    #   nvidia-cuda-nvcc
+nvidia-cudnn-cu13==9.24.0.43
+    # via torch
+nvidia-cudnn-frontend==1.35.1
+    # via
+    #   flashinfer-python
+    #   vllm
+nvidia-cufft==12.0.0.61
+    # via cuda-toolkit
+nvidia-cufile==1.15.1.6
+    # via cuda-toolkit
+nvidia-curand==10.4.0.35
+    # via cuda-toolkit
+nvidia-cusolver==12.0.4.66
+    # via cuda-toolkit
+nvidia-cusparse==12.6.3.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1
+    # via torch
+nvidia-cutlass-dsl==4.8.0
+    # via
+    #   flashinfer-python
+    #   nvidia-cudnn-frontend
+    #   quack-kernels
+    #   tokenspeed-mla
+    #   vllm
+nvidia-cutlass-dsl-libs-base==4.8.0
+    # via
+    #   nvidia-cutlass-dsl
+    #   nvidia-cutlass-dsl-libs-cu12
+    #   nvidia-cutlass-dsl-libs-cu13
+nvidia-cutlass-dsl-libs-core==4.8.0
+    # via nvidia-cutlass-dsl-libs-base
+nvidia-cutlass-dsl-libs-cu12==4.8.0
+    # via nvidia-cutlass-dsl
+nvidia-cutlass-dsl-libs-cu13==4.8.0
+    # via nvidia-cutlass-dsl
+nvidia-ml-py==13.620.70
+    # via flashinfer-python
+nvidia-nccl-cu13==2.30.7
+    # via torch
+nvidia-nvjitlink==13.5.79
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.4.5
+    # via torch
+nvidia-nvtx==13.0.85
+    # via cuda-toolkit
+nvidia-nvvm==13.0.88
+    # via
+    #   cuda-toolkit
+    #   nvidia-cuda-nvcc
+nvtx==0.2.15
+    # via vllm
+omegaconf==2.3.0
+    # via
+    #   hydra-core
+    #   nemo-toolkit
+onnx==1.23.2
+    # via nemo-toolkit
+openai==3.72.0
+    # via vllm
+opencv-python-headless==5.1.0.95
+    # via
+    #   mistral-common
+    #   vllm
+opentelemetry-api==1.46.2
+    # via
+    #   anthropic
+    #   mcp
+    #   opentelemetry-exporter-http-transport
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   vllm
+    #   wandb
+opentelemetry-exporter-http-transport==0.67b2
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp==1.46.2
+    # via vllm
+opentelemetry-exporter-otlp-common==0.67b2
+    # via
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-common==1.46.2
+    # via
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+    #   wandb
+opentelemetry-exporter-otlp-proto-grpc==1.46.2
+    # via opentelemetry-exporter-otlp
+opentelemetry-exporter-otlp-proto-http==1.46.2
+    # via opentelemetry-exporter-otlp
+opentelemetry-proto==1.46.2
+    # via
+    #   opentelemetry-exporter-otlp-proto-common
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-sdk==1.46.2
+    # via
+    #   opentelemetry-exporter-otlp-common
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-semantic-conventions-ai
+    #   vllm
+    #   wandb
+opentelemetry-semantic-conventions==0.67b2
+    # via
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions-ai
+opentelemetry-semantic-conventions-ai==0.5.1
+    # via vllm
+orjson==3.13.0
+    # via vllm
+oss-harmony==0.0.12
+    # via vllm
+outlines-core==0.2.14
+    # via vllm
+overrides==7.7.0
+    # via
+    #   aistore
+    #   nv-one-logger-core
+packaging==24.2
+    # via
+    #   aistore
+    #   datasets
+    #   flashinfer-python
+    #   huggingface-hub
+    #   hydra-core
+    #   kernels
+    #   lazy-loader
+    #   lhotse
+    #   lightning
+    #   lightning-utilities
+    #   nccl-extensions
+    #   nccl4py
+    #   nemo-toolkit
+    #   pooch
+    #   pytorch-lightning
+    #   silero-vad
+    #   tensorboard
+    #   torchmetrics
+    #   transformers
+    #   wandb
+pandas==3.1.2
+    # via
+    #   datasets
+    #   nemo-toolkit
+partial-json-parser==0.2.1.1.post7
+    # via vllm
+pillow==13.0.0
+    # via
+    #   mistral-common
+    #   tensorboard
+    #   torchvision
+    #   vllm
+platformdirs==4.15.1
+    # via
+    #   pooch
+    #   wandb
+pooch==1.9.0
+    # via librosa
+portalocker==4.5.0
+    # via
+    #   flashinfer-python
+    #   sacrebleu
+prometheus-client==0.27.0
+    # via
+    #   prometheus-fastapi-instrumentator
+    #   vllm
+prometheus-fastapi-instrumentator==8.1.1
+    # via vllm
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==7.37.0
+    # via
+    #   googleapis-common-protos
+    #   nvidia-cutlass-dsl-libs-base
+    #   nvidia-cutlass-dsl-libs-core
+    #   nvidia-cutlass-dsl-libs-cu12
+    #   nvidia-cutlass-dsl-libs-cu13
+    #   onnx
+    #   opentelemetry-proto
+    #   tensorboard
+    #   vllm
+    #   wandb
+psutil==7.2.2
+    # via
+    #   compressed-tensors
+    #   tilelang
+    #   vllm
+py-cpuinfo==9.0.0
+    # via vllm
+pyarrow==26.0.1
+    # via datasets
+pybase64==1.5.3
+    # via vllm
+pycountry==26.2.16
+    # via pydantic-extra-types
+pycparser==3.12
+    # via cffi
+pydantic==2.14.4
+    # via
+    #   aistore
+    #   anthropic
+    #   compressed-tensors
+    #   cwevals
+    #   fastapi
+    #   fastapi-cloud-cli
+    #   mcp
+    #   mcp-types
+    #   mistral-common
+    #   model-hosting-container-standards
+    #   nv-one-logger-core
+    #   openai
+    #   oss-harmony
+    #   pydantic-extra-types
+    #   pydantic-settings
+    #   typer
+    #   vllm
+    #   wandb
+    #   xgrammar
+pydantic-core==2.50.5
+    # via pydantic
+pydantic-extra-types==2.11.1
+    # via
+    #   fastapi
+    #   mistral-common
+pydantic-settings==2.16.4
+    # via fastapi
+pygments==2.21.0
+    # via rich
+pyjwt==2.15.1
+    # via mcp
+pynvvideocodec==3.0.0
+    # via vllm
+python-dateutil==4.0.0
+    # via
+    #   aistore
+    #   pandas
+python-dotenv==1.2.4
+    # via
+    #   pydantic-settings
+    #   uvicorn
+python-json-logger==4.2.0
+    # via vllm
+python-multipart==0.0.36
+    # via
+    #   fastapi
+    #   mcp
+pytorch-lightning==2.6.6
+    # via lightning
+pyyaml==6.0.5
+    # via
+    #   aistore
+    #   datasets
+    #   huggingface-hub
+    #   kernels
+    #   lhotse
+    #   lightning
+    #   omegaconf
+    #   pytorch-lightning
+    #   transformers
+    #   uvicorn
+    #   vllm
+    #   wandb
+    #   webdataset
+pyzmq==27.3.0
+    # via vllm
+quack-kernels==0.6.5
+    # via vllm
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+regex==2026.12.10
+    # via
+    #   sacrebleu
+    #   tiktoken
+    #   transformers
+    #   vllm
+    #   whisper-normalizer
+requests==2.34.2
+    # via
+    #   aistore
+    #   flashinfer-python
+    #   mistral-common
+    #   opentelemetry-exporter-http-transport
+    #   opentelemetry-exporter-otlp-proto-http
+    #   pooch
+    #   tiktoken
+    #   vllm
+    #   wandb
+rich==15.0.0
+    # via
+    #   rich-toolkit
+    #   typer
+rich-toolkit==0.20.6
+    # via
+    #   fastapi-cli
+    #   fastapi-cloud-cli
+rignore==0.8.1
+    # via fastapi-cloud-cli
+rpds-py==2026.9.1
+    # via
+    #   jsonschema
+    #   referencing
+sacrebleu==2.6.0
+    # via nemo-toolkit
+safetensors==0.8.0
+    # via
+    #   humming-kernels
+    #   transformers
+    #   vllm
+scikit-learn==1.10.0
+    # via
+    #   librosa
+    #   nemo-toolkit
+scipy==1.18.1
+    # via
+    #   librosa
+    #   nemo-toolkit
+    #   scikit-learn
+    #   vllm
+sentencepiece==0.2.3
+    # via
+    #   nemo-toolkit
+    #   vllm
+sentry-sdk==3.1.0
+    # via fastapi-cloud-cli
+setproctitle==1.3.8
+    # via vllm
+setuptools==80.10.2
+    # via
+    #   model-hosting-container-standards
+    #   nemo-toolkit
+    #   nv-one-logger-pytorch-lightning-integration
+    #   tensorboard
+    #   torch
+    #   vllm
+shellingham==1.5.4
+    # via typer
+silero-vad==6.3
+    # via -r /tmp/claude-1006/s/074729189235/scratchpad/main.in
+six==1.17.0
+    # via vllm
+smart-open==10.0.5
+    # via nemo-toolkit
+sniffio==1.3.1
+    # via
+    #   anthropic
+    #   cwevals
+    #   openai
+sortedcontainers==2.4.0
+    # via intervaltree
+soundfile==0.14.0
+    # via
+    #   lhotse
+    #   librosa
+    #   mistral-common
+    #   nemo-toolkit
+    #   vllm
+soxr==1.2.0
+    # via
+    #   librosa
+    #   mistral-common
+    #   vllm
+sse-starlette==4.0.1
+    # via mcp
+starlette==1.10.0
+    # via
+    #   fastapi
+    #   mcp
+    #   model-hosting-container-standards
+    #   prometheus-fastapi-instrumentator
+    #   sse-starlette
+    #   vllm
+strenum==0.4.15
+    # via
+    #   nv-one-logger-core
+    #   nv-one-logger-pytorch-lightning-integration
+    #   nv-one-logger-training-telemetry
+supervisor==4.3.0
+    # via model-hosting-container-standards
+sympy==1.14.0
+    # via torch
+tabulate==0.10.0
+    # via
+    #   flashinfer-python
+    #   humming-kernels
+    #   lhotse
+    #   sacrebleu
+tenacity==9.2.1
+    # via aistore
+tensorboard==2.22.0
+    # via nemo-toolkit
+tensorboard-data-server==0.7.2
+    # via tensorboard
+text-unidecode==1.3
+    # via nemo-toolkit
+text2num==3.1.0
+    # via whisper-normalizer
+threadpoolctl==3.8.0
+    # via scikit-learn
+tiktoken==0.14.0
+    # via
+    #   mistral-common
+    #   vllm
+tilelang==0.1.12
+    # via vllm
+tokenizers==0.23.3
+    # via
+    #   transformers
+    #   vllm
+tokenspeed-mla==2.0.3
+    # via vllm
+tokenspeed-triton==3.9.10.post20261028
+    # via tokenspeed-mla
+toml==0.10.2
+    # via nv-one-logger-core
+tomlkit==0.15.3
+    # via kernels
+toolz==1.2.0
+    # via cytoolz
+torch==2.14.0
+    # via
+    #   compressed-tensors
+    #   flashinfer-python
+    #   humming-kernels
+    #   instanttensor
+    #   lhotse
+    #   lightning
+    #   nemo-toolkit
+    #   pytorch-lightning
+    #   quack-kernels
+    #   silero-vad
+    #   tilelang
+    #   tokenspeed-mla
+    #   torch-c-dlpack-ext
+    #   torchaudio
+    #   torchmetrics
+    #   torchvision
+    #   vllm
+    #   xgrammar
+torch-c-dlpack-ext==0.1.5
+    # via
+    #   quack-kernels
+    #   tilelang
+torchaudio==2.11.1
+    # via vllm
+torchcodec==1.0.0
+    # via vllm
+torchmetrics==1.9.0
+    # via
+    #   lightning
+    #   nemo-toolkit
+    #   pytorch-lightning
+torchvision==0.29.2
+    # via vllm
+tqdm==4.70.2
+    # via
+    #   datasets
+    #   flashinfer-python
+    #   huggingface-hub
+    #   humming-kernels
+    #   lhotse
+    #   lightning
+    #   nemo-toolkit
+    #   pytorch-lightning
+    #   tilelang
+    #   transformers
+    #   vllm
+transformers==5.25.1
+    # via
+    #   compressed-tensors
+    #   nemo-toolkit
+    #   vllm
+    #   xgrammar
+triton==3.8.0
+    # via
+    #   humming-kernels
+    #   torch
+    #   xgrammar
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+typer==0.29.4
+    # via
+    #   fastapi-cli
+    #   fastapi-cloud-cli
+    #   fastsafetensors
+    #   transformers
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiosignal
+    #   anthropic
+    #   anyio
+    #   apache-tvm-ffi
+    #   cuda-tile
+    #   cwevals
+    #   fastapi
+    #   grpcio
+    #   httpx2
+    #   huggingface-hub
+    #   lightning
+    #   lightning-utilities
+    #   mcp
+    #   mcp-types
+    #   nv-one-logger-core
+    #   nv-one-logger-training-telemetry
+    #   nvidia-cutlass-dsl-libs-base
+    #   nvidia-cutlass-dsl-libs-core
+    #   nvidia-cutlass-dsl-libs-cu12
+    #   nvidia-cutlass-dsl-libs-cu13
+    #   onnx
+    #   openai
+    #   opentelemetry-api
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-extra-types
+    #   pydantic-settings
+    #   pytorch-lightning
+    #   referencing
+    #   rich-toolkit
+    #   soundfile
+    #   starlette
+    #   tilelang
+    #   torch
+    #   typing-inspection
+    #   vllm
+    #   wandb
+    #   xgrammar
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   mcp
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.1
+    # via
+    #   aistore
+    #   requests
+    #   sentry-sdk
+uvicorn==0.58.0
+    # via
+    #   fastapi
+    #   fastapi-cli
+    #   fastapi-cloud-cli
+    #   mcp
+uvloop==0.24.0
+    # via uvicorn
+vllm==0.35.0
+    # via -r /tmp/claude-1006/s/074729189235/scratchpad/main.in
+wandb==0.31.3
+    # via nemo-toolkit
+watchfiles==1.3.0
+    # via
+    #   uvicorn
+    #   vllm
+webdataset==1.0.2
+    # via nemo-toolkit
+websockets==17.4
+    # via uvicorn
+werkzeug==3.1.9
+    # via tensorboard
+whisper-normalizer==1.0.1
+    # via nemo-toolkit
+wrapt==2.5.2
+    # via
+    #   nemo-toolkit
+    #   smart-open
+xgrammar==0.2.9
+    # via vllm
+xxhash==4.1.0
+    # via
+    #   aistore
+    #   datasets
+    #   wandb
+yarl==1.25.1
+    # via aiohttp
+z3-solver==4.15.4.0
+    # via tilelang
