@@ -1,14 +1,17 @@
 """Load per-machine environment settings from config/machines/<machine>.env.
 
 Purpose: keep machine-specific paths (HF_HOME, data root) and required process settings
-(VLLM_PLUGINS) out of code, so the same pipeline runs on the 2x RTX 5090 and 2x B6000 machines.
+(VLLM_PLUGINS) out of code, so the same pipeline runs on alpaca (2x RTX 5090) and scgpu (2x B6000).
 Design doc: "Full-duplex audio-visual memory benchmark: spec v1", Pilot plan tab, "Pipeline and data flow".
 External dependencies: none beyond the standard library.
 
-Python use:  apply_machine_env("b6000")  (call before importing huggingface_hub, vllm or nemo,
+Python use:  apply_machine_env("scgpu")  (call before importing huggingface_hub, vllm or nemo,
              which read some of these variables at import time).
-Shell use:   eval "$(python pilot/machine_env.py b6000)"
+Shell use:   eval "$(python3 pilot/machine_env.py scgpu)"
+Runs on any system python3 from 3.7, as it is used before the project venvs exist.
 """
+from __future__ import annotations
+
 import os
 import re
 import shlex

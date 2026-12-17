@@ -1,6 +1,6 @@
 """Download every model and dataset the pilot needs, at the commits pinned in config/pilot.yaml.
 
-Purpose: prepare a machine (e.g. the 2x B6000 build machine) in one command: the writer, checker,
+Purpose: prepare a machine (e.g. scgpu, the 2x B6000 build machine) in one command: the writer, checker,
 judge, ASR and TTS models, the pinned dataset repos, and the GUIDE pilot videos, so later stages
 can run with HF_HUB_OFFLINE=1.
 Design doc: "Full-duplex audio-visual memory benchmark: spec v1", Pilot plan tab,
