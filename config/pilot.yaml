@@ -1,5 +1,6 @@
 # Pilot configuration for the full-duplex audio-visual memory benchmark.
-# Purpose: pin every model the pilot pipeline uses to an exact Hugging Face commit.
+# Purpose: pin every model and dataset the pilot pipeline uses to an exact Hugging Face commit.
+# Machine-specific settings (HF_HOME, data root) live in config/machines/<machine>.env.
 # Design doc: "Full-duplex audio-visual memory benchmark: spec v1", Pilot plan tab,
 #   "Which model does what" (https://claude.ai/artifact/Xd7NSkLUDq1Z3gcRDd24cg#d293aba4-bcd3)
 # External dependencies: Hugging Face Hub cache at $HF_HOME (/home/turnere/hf_home).
@@ -29,3 +30,13 @@ models:
     repo: Qwen/Qwen3-TTS-12Hz-1.7B-Base
     revision: fd4b254389122332181a7c3db7f27e918eec64e3
     use: Synthesise user query audio, one cloned voice per recording
+
+datasets:
+  guidebench:
+    repo: kixlab/GuideBench
+    repo_type: dataset
+    revision: 783caa868dc3a929ef99702731a1e0b27add48f1
+    use: Screen-companion recordings; the repo holds URLs and transcripts, videos come from S3 via datasets/GuideBench/download_all.py
+    pilot_recordings:
+      - Google_Slides_B_Task_1_8_12_2025_10_56_14
+      - PowerPoint_B_Task_2_8_26_2025_16_36_41

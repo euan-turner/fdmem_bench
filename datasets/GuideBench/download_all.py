@@ -5,10 +5,24 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
-PILOT_VIDEO_IDS = (
-    "Google_Slides_B_Task_1_8_12_2025_10_56_14",
-    "PowerPoint_B_Task_2_8_26_2025_16_36_41",
-)
+DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / "config" / "pilot.yaml"
+
+
+def load_pilot_ids(config_path):
+    """Return the GUIDE pilot recording IDs listed under datasets.guidebench.pilot_recordings."""
+    import yaml
+
+    config = yaml.safe_load(Path(config_path).read_text())
+    return tuple(config["datasets"]["guidebench"]["pilot_recordings"])
+
+
+def select_pilot_rows(rows, pilot_ids):
+    """Keep only the CSV rows for `pilot_ids`; exit with an error if any ID is missing."""
+    selected = [row for row in rows if row["video_id"] in pilot_ids]
+    missing = set(pilot_ids) - {row["video_id"] for row in selected}
+    if missing:
+        raise SystemExit(f"Pilot video IDs not found in the URL list: {sorted(missing)}")
+    return selected
 
 
 def main():
@@ -28,7 +42,13 @@ def main():
     parser.add_argument(
         "--pilot",
         action="store_true",
-        help="Download only the pilot samples: " + ", ".join(PILOT_VIDEO_IDS),
+        help="Download only the pilot recordings listed in the config (needs pyyaml)",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG,
+        help=f"Config listing the pilot recordings (default: {DEFAULT_CONFIG})",
     )
     args = parser.parse_args()
 
@@ -38,10 +58,7 @@ def main():
         rows = list(csv.DictReader(f))
 
     if args.pilot:
-        rows = [row for row in rows if row["video_id"] in PILOT_VIDEO_IDS]
-        missing = set(PILOT_VIDEO_IDS) - {row["video_id"] for row in rows}
-        if missing:
-            raise SystemExit(f"Pilot video IDs not found in {args.csv}: {sorted(missing)}")
+        rows = select_pilot_rows(rows, load_pilot_ids(args.config))
 
     for row in rows:
         video_id = row["video_id"]

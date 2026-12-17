@@ -1,0 +1,16 @@
+# Test-only additions to .venv, constrained to pilot/requirements.txt so no pipeline pin changes.
+# Install: uv pip install --python .venv/bin/python -r pilot/requirements-dev.txt
+iniconfig==2.3.1
+    # via pytest
+packaging==24.2
+    # via
+    #   -c pilot/requirements.txt
+    #   pytest
+pluggy==1.7.0
+    # via pytest
+pygments==2.21.0
+    # via
+    #   -c pilot/requirements.txt
+    #   pytest
+pytest==9.2.0
+    # via -r dev.in (pytest)
